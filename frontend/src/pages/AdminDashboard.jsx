@@ -107,6 +107,8 @@ export default function AdminDashboard() {
         ['Pending', stats.pending],
         ['Approved', stats.approved],
         ['Rejected', stats.rejected],
+        ['Tokens used', stats.total_tokens?.toLocaleString?.() ?? stats.total_tokens ?? 0],
+        ['AI cost', `$${stats.total_cost_usd ?? '0.0000'}`],
       ]
     : []
 

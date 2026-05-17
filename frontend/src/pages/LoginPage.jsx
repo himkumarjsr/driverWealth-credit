@@ -5,19 +5,12 @@ import useStore from '../store/useStore'
 const GREEN = '#00B14F'
 const FONT = "'DM Sans', sans-serif"
 
-const CHAT_DEMO = {
-  id: 'ID003',
-  pw: 'CHAT2025',
-  name: 'Rizki',
-  hint: 'New — consent + AI onboarding chat',
-}
-
 const DEMOS = [
-  { id: 'ID001', pw: 'B1234XYZ', name: 'Budi' },
-  { id: 'SG002', pw: 'SKB5678Y', name: 'Priya' },
-  { id: 'SG001', pw: 'SFG1234X', name: 'Ahmad' },
-  { id: 'SG003', pw: 'SJK9012Z', name: 'Mei Lin' },
-  { id: 'SG004', pw: 'SLA3456W', name: 'Nurul' },
+  { id: 'ID001', pw: 'B1234XYZ', flag: '🇮🇩', name: 'Budi', badge: 'CRISIS', score: 37, desc: 'Insurance 9 days · Agent: CONDITIONAL_APPROVE' },
+  { id: 'SG002', pw: 'SKB5678Y', flag: '🇸🇬', name: 'Priya', badge: 'STABLE', score: 91, desc: 'Zero debt · Agent: APPROVE fast path' },
+  { id: 'SG001', pw: 'SFG1234X', flag: '🇸🇬', name: 'Ahmad', badge: 'FRAUD', score: 35, desc: 'GrabPay gambling · Agent: REJECT' },
+  { id: 'SG003', pw: 'SJK9012Z', flag: '🇸🇬', name: 'Mei Lin', badge: 'RECOVERING', score: 54, desc: 'Score improving · Mandarin' },
+  { id: 'SG004', pw: 'SLA3456W', flag: '🇸🇬', name: 'Nurul', badge: 'NEW', score: null, desc: 'No data · consent + onboarding' },
 ]
 
 const shell = {
@@ -38,6 +31,7 @@ export default function LoginPage() {
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
+  const [selected, setSelected] = useState(null)
 
   async function handleSubmit(e) {
     e.preventDefault()
@@ -56,6 +50,8 @@ export default function LoginPage() {
   function fillDemo(d) {
     setDriverId(d.id)
     setPassword(d.pw)
+    setSelected(d.id)
+    setError('')
   }
 
   return (
@@ -97,52 +93,39 @@ export default function LoginPage() {
           Optional bell invite in the Grab app — drivers join when they are ready. No forced onboarding.
         </p>
 
-        <button
-          type="button"
-          onClick={() => fillDemo(CHAT_DEMO)}
-          style={{
-            width: '100%',
-            maxWidth: 340,
-            marginBottom: 16,
-            padding: '14px 16px',
-            borderRadius: 12,
-            border: `2px solid ${driverId === CHAT_DEMO.id ? GREEN : GREEN}`,
-            background: driverId === CHAT_DEMO.id ? '#E8F5EE' : '#F0FFF6',
-            textAlign: 'left',
-            cursor: 'pointer',
-            fontFamily: FONT,
-          }}
-        >
-          <p style={{ margin: 0, fontSize: 11, fontWeight: 700, color: GREEN, textTransform: 'uppercase' }}>
-            Test onboarding chat
-          </p>
-          <p style={{ margin: '6px 0 0', fontSize: 15, fontWeight: 700, color: '#111' }}>
-            {CHAT_DEMO.name} · {CHAT_DEMO.id} / {CHAT_DEMO.pw}
-          </p>
-          <p style={{ margin: '4px 0 0', fontSize: 12, color: '#666' }}>{CHAT_DEMO.hint}</p>
-        </button>
-
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'center', marginBottom: 24 }}>
+        <p style={{ fontSize: 12, fontWeight: 600, color: '#666', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 10, width: '100%', maxWidth: 340 }}>
+          Choose a demo scenario
+        </p>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, width: '100%', maxWidth: 340, marginBottom: 12 }}>
           {DEMOS.map((d) => (
             <button
               key={d.id}
               type="button"
               onClick={() => fillDemo(d)}
               style={{
-                fontSize: 12,
-                padding: '8px 12px',
-                borderRadius: 20,
-                border: `1px solid ${driverId === d.id ? GREEN : '#E0E0E0'}`,
-                background: driverId === d.id ? '#F0FFF6' : '#FFFFFF',
-                color: '#333333',
-                fontFamily: FONT,
+                textAlign: 'left',
+                padding: 12,
+                borderRadius: 10,
+                border: `2px solid ${selected === d.id ? GREEN : '#E0E0E0'}`,
+                background: selected === d.id ? '#F0FFF4' : '#FFFFFF',
                 cursor: 'pointer',
+                fontFamily: FONT,
               }}
             >
-              <span style={{ color: GREEN, fontWeight: 700 }}>{d.id}</span> {d.name}
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
+                <span style={{ fontSize: 18 }}>{d.flag}</span>
+                {d.score != null && <span style={{ fontSize: 14, fontWeight: 700, color: GREEN }}>{d.score}</span>}
+              </div>
+              <p style={{ margin: 0, fontSize: 13, fontWeight: 700 }}>{d.name}</p>
+              <span style={{ fontSize: 10, fontWeight: 700, color: '#666' }}>{d.badge}</span>
             </button>
           ))}
         </div>
+        {selected && (
+          <p style={{ fontSize: 12, color: '#666', marginBottom: 20, padding: '8px 12px', background: '#F8F9FA', borderRadius: 8, maxWidth: 340, width: '100%' }}>
+            {DEMOS.find((d) => d.id === selected)?.desc}
+          </p>
+        )}
 
         <form
           onSubmit={handleSubmit}

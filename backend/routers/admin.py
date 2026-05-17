@@ -49,6 +49,9 @@ def list_loans():
                 "verdict_type": a.get("verdict_type"),
                 "verdict_label": a.get("verdict_label"),
                 "verdict_color": a.get("verdict_color"),
+                "llm_assessment": a if a else None,
+                "tools_called": a.get("tools_called", []),
+                "cost_usd": a.get("cost_usd", 0),
             }
         )
     return sorted(result, key=lambda x: x.get("applied_at", ""), reverse=True)
@@ -91,6 +94,12 @@ async def decide(loan_id: str, body: DecisionReq):
 def stats():
     loans = get_all_loans()
     drivers = all_drivers()
+    assessed = [l for l in loans if l.get("llm_assessment")]
+    total_cost = sum(l["llm_assessment"].get("cost_usd", 0) for l in assessed)
+    total_tokens = sum(
+        l["llm_assessment"].get("tokens_in", 0) + l["llm_assessment"].get("tokens_out", 0)
+        for l in assessed
+    )
     return {
         "total": len(loans),
         "pending": sum(1 for l in loans if l["status"] == "pending"),
@@ -100,4 +109,6 @@ def stats():
         "total_drivers": len(drivers),
         "with_profile": sum(1 for d in drivers if d.get("form_completed")),
         "with_consent": sum(1 for d in drivers if d.get("consent_given")),
+        "total_tokens": total_tokens,
+        "total_cost_usd": round(total_cost, 6),
     }

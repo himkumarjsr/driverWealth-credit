@@ -379,6 +379,12 @@ Start with get_financial_profile (driver_id={driver.get('driver_id', '')})."""
             "tool_log": tool_log,
             "tools_called": list(called),
             "tools_not_called": [n for n in all_tool_names if n not in called and n != "write_verdict"],
+            "tools_skipped": [n for n in all_tool_names if n not in called and n != "write_verdict"],
+            "suggested_terms": {
+                "amount": verdict.get("suggested_amount", loan["loan_amount"]),
+                "tenure_months": verdict.get("suggested_tenure", loan["tenure_months"]),
+                "note": ", ".join(verdict.get("conditions") or []) or None,
+            },
             "rounds": rounds,
             "consent_used": driver.get("consent_given", False),
         }

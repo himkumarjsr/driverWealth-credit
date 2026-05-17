@@ -7,6 +7,7 @@ from .routers.admin import router as admin_router
 from .routers.auth import router as auth_router
 from .routers.driver import router as driver_router
 from .routers.external_apis import router as external_router
+from .routers.paperclip import router as paperclip_router
 from .routers.loans import router as loans_router
 from .routers.onboarding import router as onboarding_router
 
@@ -24,6 +25,7 @@ app.include_router(onboarding_router)
 app.include_router(loans_router)
 app.include_router(admin_router)
 app.include_router(external_router)
+app.include_router(paperclip_router)
 
 
 @app.get("/api/health")

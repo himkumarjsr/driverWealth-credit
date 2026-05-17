@@ -278,9 +278,9 @@ export default function LoanAssessmentPage() {
                   )}
                 </div>
               ))}
-              {(assessment.tools_not_called || []).length > 0 && (
+              {((assessment.tools_skipped || assessment.tools_not_called) || []).length > 0 && (
                 <p style={{ fontSize: 12, color: MUTED }}>
-                  Skipped (not needed): {(assessment.tools_not_called || []).join(', ')}
+                  Skipped (not needed): {(assessment.tools_skipped || assessment.tools_not_called || []).join(', ')}
                 </p>
               )}
               <p style={{ fontSize: 11, color: MUTED, marginTop: 12, fontFamily: 'monospace' }}>
