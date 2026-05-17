@@ -1,0 +1,9 @@
+{
+  "name": "driverwealth-credit",
+  "private": true,
+  "scripts": {
+    "dev:backend": "python -m uvicorn backend.main:app --reload --port 8000 --env-file backend/.env",
+    "dev:frontend": "cd frontend && npm run dev",
+    "install:frontend": "cd frontend && npm install"
+  }
+}
